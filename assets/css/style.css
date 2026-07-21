@@ -1,0 +1,1107 @@
+/* ======================================================
+   RESET
+====================================================== */
+
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#F5F4F1;
+    color:#2C2B29;
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    line-height:1.7;
+}
+
+img{
+    display:block;
+    width:100%;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+ul{
+    list-style:none;
+}
+
+button,
+input,
+textarea{
+    font:inherit;
+}
+
+/* ======================================================
+   VARIABLES
+====================================================== */
+
+:root{
+
+    --bg:#F5F4F1;
+    --white:#ffffff;
+
+    --text:#2C2B29;
+    --text-light:#6F6A63;
+
+    --line:#DDD8D1;
+
+    --accent:#8A6A47;
+    --accent-hover:#73563A;
+
+    --overlay:rgba(20,20,20,.45);
+
+    --container:1200px;
+
+}
+
+/* ======================================================
+   GLOBAL
+====================================================== */
+
+.container{
+
+    width:min(1200px,calc(100% - 80px));
+    margin:auto;
+
+}
+
+section{
+
+    padding:160px 0;
+
+}
+
+.section-header{
+
+    max-width:760px;
+    margin:0 auto 80px;
+    text-align:center;
+
+}
+
+.section-number{
+
+    display:block;
+
+    margin-bottom:20px;
+
+    font-size:13px;
+
+    letter-spacing:.35em;
+
+    text-transform:uppercase;
+
+    color:var(--accent);
+
+}
+
+.section-header h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:58px;
+
+    font-weight:600;
+
+    line-height:1.05;
+
+    margin-bottom:24px;
+
+}
+
+.section-header p{
+
+    color:var(--text-light);
+
+    font-size:18px;
+
+}
+
+/* ======================================================
+   PRELOADER
+====================================================== */
+
+#preloader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#111;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+    transition:opacity .8s ease;
+
+}
+
+.preloader-logo{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    color:white;
+
+    text-align:center;
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:54px;
+
+    letter-spacing:.15em;
+
+}
+
+.preloader-hidden{
+
+    opacity:0;
+
+    pointer-events:none;
+
+}
+
+/* ======================================================
+   HEADER
+====================================================== */
+
+.header{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    z-index:500;
+
+    backdrop-filter:blur(14px);
+
+    background:rgba(245,244,241,.70);
+
+    border-bottom:1px solid rgba(255,255,255,.3);
+
+}
+
+.nav{
+
+    height:88px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.logo{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:34px;
+
+    letter-spacing:.08em;
+
+}
+
+.menu{
+
+    display:flex;
+
+    gap:48px;
+
+}
+
+.menu a{
+
+    position:relative;
+
+    font-size:15px;
+
+}
+
+.menu a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    bottom:-6px;
+
+    width:0;
+
+    height:1px;
+
+    background:var(--text);
+
+    transition:.35s;
+
+}
+
+.menu a:hover::after{
+
+    width:100%;
+
+}
+
+/* ======================================================
+   HERO
+====================================================== */
+
+.hero{
+
+    position:relative;
+
+    height:100vh;
+
+    min-height:900px;
+
+    overflow:hidden;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.hero-image{
+
+    position:absolute;
+
+    inset:0;
+
+    background:url("../images/hero.jpg") center center/cover;
+
+    animation:heroZoom 42s ease-in-out infinite alternate;
+
+}
+
+.hero-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+            to bottom,
+            rgba(0,0,0,.18),
+            rgba(0,0,0,.55)
+        ),
+
+        linear-gradient(
+            to right,
+            rgba(0,0,0,.35),
+            rgba(0,0,0,.05) 55%,
+            rgba(0,0,0,0)
+        );
+
+}
+
+.hero-content{
+
+    position:relative;
+
+    z-index:5;
+
+    color:white;
+
+    max-width:760px;
+
+    transform:translateY(-7vh);
+
+}
+
+.hero-category{
+
+    display:block;
+
+    margin-bottom:26px;
+
+    font-size:13px;
+
+    letter-spacing:.35em;
+
+    text-transform:uppercase;
+
+}
+
+.hero h1{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:84px;
+
+    line-height:0.95;
+
+    font-weight:600;
+
+    margin-bottom:36px;
+
+}
+
+.hero p{
+
+    font-size:24px;
+
+    max-width:520px;
+
+    margin-bottom:56px;
+
+}
+
+.hero-button{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:18px 38px;
+
+    border:1px solid rgba(255,255,255,.5);
+
+    transition:.35s;
+
+}
+
+.hero-button:hover{
+
+    background:white;
+
+    color:#111;
+
+}
+
+.scroll-indicator{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:42px;
+
+    transform:translateX(-50%);
+
+    color:white;
+
+    font-size:28px;
+
+    animation:bounce 2s infinite;
+
+}
+
+@keyframes heroZoom{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.06);
+
+    }
+
+}
+
+@keyframes bounce{
+
+    0%,100%{
+
+        transform:translate(-50%,0);
+
+    }
+
+    50%{
+
+        transform:translate(-50%,10px);
+
+    }
+
+}
+
+/* ======================================================
+   STORY
+====================================================== */
+
+.story{
+    background:#fff;
+}
+
+.story .container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+}
+
+.story-title h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:72px;
+    line-height:.95;
+    font-weight:600;
+}
+
+.story-image img{
+
+    border-radius:28px;
+
+    box-shadow:
+        0 24px 60px rgba(0,0,0,.10),
+        0 8px 20px rgba(0,0,0,.06);
+
+    transition:
+        transform .8s ease,
+        box-shadow .8s ease;
+
+}
+
+.story-image:hover img{
+
+    transform:scale(1.02);
+
+    box-shadow:
+        0 32px 80px rgba(0,0,0,.14),
+        0 12px 28px rgba(0,0,0,.08);
+
+}
+
+.story-text{
+
+    grid-column:1 / -1;
+
+    max-width:680px;
+
+    margin:0 auto;
+
+    text-align:center;
+
+}
+
+.story-text p{
+    font-size:19px;
+    color:var(--text-light);
+    margin-bottom:24px;
+}
+
+/* ======================================================
+   PRODUCT
+====================================================== */
+
+.product{
+    background:var(--bg);
+}
+
+.features-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:36px;
+}
+
+.feature-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:42px;
+    transition:.35s;
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 16px 40px rgba(0,0,0,.08);
+}
+
+.feature-icon{
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:28px;
+    font-size:24px;
+}
+
+.feature-card h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:34px;
+    margin-bottom:18px;
+}
+
+.feature-card p{
+    color:var(--text-light);
+}
+
+/* ======================================================
+   COMPOSITION
+====================================================== */
+
+.composition{
+    background:#fff;
+}
+
+.composition-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+}
+
+.composition-item{
+    background:var(--bg);
+    border-radius:24px;
+    padding:36px;
+    text-align:center;
+    transition:.35s;
+}
+
+.composition-item:hover{
+    transform:translateY(-6px);
+}
+
+.composition-item span{
+    display:inline-flex;
+    width:54px;
+    height:54px;
+    border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:24px;
+    font-weight:600;
+}
+
+.composition-item h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:30px;
+    margin-bottom:16px;
+}
+
+.composition-item p{
+    color:var(--text-light);
+}
+
+/* ======================================================
+   GALLERY
+====================================================== */
+
+.gallery{
+    background:var(--bg);
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+}
+
+.gallery-grid figure{
+    overflow:hidden;
+    border-radius:28px;
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.08);
+    transition:
+        transform .7s ease,
+        box-shadow .7s ease;
+}
+
+.gallery-grid img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:
+        transform .9s ease,
+        filter .6s ease;
+}
+
+/* ======================================================
+   DETAIL SCENE
+====================================================== */
+
+.detail-scene{
+    position:relative;
+    padding:0;
+    height:100vh;
+    min-height:700px;
+    overflow:hidden;
+}
+
+.detail-image,
+.detail-image img{
+    width:100%;
+    height:100%;
+}
+
+.detail-image img{
+    object-fit:cover;
+}
+
+.detail-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+}
+
+.detail-content{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:2;
+}
+
+.detail-content p{
+    color:#fff;
+    font-family:'Cormorant Garamond',serif;
+    font-size:82px;
+    text-align:center;
+    line-height:1;
+    letter-spacing:.02em;
+}
+
+/* ======================================================
+   PRODUCTION
+====================================================== */
+
+.production{
+    background:#fff;
+}
+
+.production-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:110px;
+    align-items:center;
+}
+
+.production-content h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:58px;
+    line-height:1;
+    margin:24px 0 36px;
+}
+
+.production-content p{
+    color:var(--text-light);
+    margin-bottom:24px;
+    font-size:18px;
+}
+
+.production-video{
+    overflow:hidden;
+    border-radius:24px;
+    box-shadow:0 16px 40px rgba(0,0,0,.08);
+}
+
+.production-video video{
+    width:100%;
+    display:block;
+}
+
+/* ======================================================
+   ADVANTAGES
+====================================================== */
+
+.advantages{
+    background:var(--bg);
+}
+
+.advantages-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+}
+
+.advantage{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:40px;
+    transition:.35s;
+}
+
+.advantage:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+.advantage h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:34px;
+    margin-bottom:16px;
+}
+
+.advantage p{
+    color:var(--text-light);
+}
+
+/* ======================================================
+   CERTIFICATES
+====================================================== */
+
+.certificates{
+    background:#fff;
+}
+
+.certificate-placeholder{
+    height:260px;
+    border:2px dashed var(--line);
+    border-radius:24px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:var(--text-light);
+    font-size:18px;
+}
+
+/* ======================================================
+   DELIVERY
+====================================================== */
+
+.delivery{
+    background:var(--bg);
+}
+
+.delivery-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.delivery h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:58px;
+    margin:20px 0 30px;
+    line-height:1;
+}
+
+.delivery p{
+    color:var(--text-light);
+}
+
+.map-placeholder{
+    height:420px;
+    background:#fff;
+    border:2px dashed var(--line);
+    border-radius:24px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:var(--text-light);
+}
+
+/* ======================================================
+   CONTACT
+====================================================== */
+
+.contact{
+    background:#fff;
+}
+
+.contact-box{
+    max-width:760px;
+    margin:auto;
+    text-align:center;
+}
+
+.contact-box h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:60px;
+    margin:20px 0 30px;
+    line-height:1;
+}
+
+.contact-box p{
+    color:var(--text-light);
+    margin-bottom:50px;
+}
+
+#contact-form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+#contact-form input,
+#contact-form textarea{
+    width:100%;
+    padding:20px 24px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:#fff;
+    outline:none;
+    transition:.3s;
+}
+
+#contact-form textarea{
+    resize:vertical;
+    min-height:180px;
+}
+
+#contact-form input:focus,
+#contact-form textarea:focus{
+    border-color:var(--accent);
+}
+
+#contact-form button{
+    margin-top:10px;
+    padding:20px;
+    border:none;
+    border-radius:16px;
+    background:var(--accent);
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#contact-form button:hover{
+    background:var(--accent-hover);
+}
+
+#success-message{
+    display:none;
+    margin-top:30px;
+    color:var(--accent);
+    font-weight:600;
+}
+
+/* ======================================================
+   FOOTER
+====================================================== */
+
+footer{
+    background:#1F1E1C;
+    color:#fff;
+    padding:80px 0;
+}
+
+.footer-content{
+    display:flex;
+    justify-content:space-between;
+    gap:40px;
+    align-items:flex-start;
+}
+
+.footer-logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:40px;
+}
+
+.footer-text{
+    color:rgba(255,255,255,.7);
+}
+
+.footer-contacts{
+    text-align:right;
+    color:rgba(255,255,255,.7);
+    line-height:1.8;
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width:1100px){
+
+    .hero h1{
+        font-size:64px;
+    }
+
+    .story .container,
+    .production-grid,
+    .delivery-grid{
+        grid-template-columns:1fr;
+    }
+
+    .composition-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .features-grid{
+        grid-template-columns:1fr;
+    }
+
+    .gallery-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media (max-width:768px){
+
+    .container{
+        width:min(100% - 40px,1200px);
+    }
+
+    section{
+        padding:100px 0;
+    }
+
+    .header{
+        display:none;
+    }
+
+    .hero{
+        min-height:100vh;
+    }
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .hero p{
+        font-size:20px;
+    }
+
+    .story-title h2,
+    .section-header h2,
+    .production-content h2,
+    .delivery h2,
+    .contact-box h2,
+    .detail-content p{
+        font-size:42px;
+    }
+
+    .gallery-grid,
+    .composition-grid,
+    .advantages-grid{
+        grid-template-columns:1fr;
+    }
+
+    .gallery-grid img{
+        height:280px;
+    }
+
+    .footer-content{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .footer-contacts{
+        text-align:center;
+    }
+
+}
+
+/* ======================================================
+   SCROLL ANIMATIONS
+====================================================== */
+
+.hidden{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+
+}
+
+.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/* ======================================================
+   HERO INTRO
+====================================================== */
+
+.hero-category,
+.hero h1,
+.hero p,
+.hero-button{
+
+    opacity:0;
+
+    transform:translateY(30px);
+
+}
+
+.hero-ready .hero-category{
+
+    animation:heroFade .9s ease forwards;
+
+}
+
+.hero-ready h1{
+
+    animation:heroFade .9s ease forwards;
+    animation-delay:.25s;
+
+}
+
+.hero-ready p{
+
+    animation:heroFade .9s ease forwards;
+    animation-delay:.55s;
+
+}
+
+.hero-ready .hero-button{
+
+    animation:heroFade .9s ease forwards;
+    animation-delay:.85s;
+
+}
+
+@keyframes heroFade{
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ======================================================
+   STORY TIMING
+====================================================== */
+
+.story-image.show{
+
+    transition-delay:.25s;
+
+}
+
+.story-text.show{
+
+    transition-delay:.45s;
+
+}
