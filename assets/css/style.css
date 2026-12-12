@@ -999,7 +999,7 @@ footer{
     }
 
     .gallery-grid img{
-        height:280px;
+        height:490px;
     }
 
     .footer-content{
@@ -1104,4 +1104,71 @@ footer{
 
     transition-delay:.45s;
 
+}
+
+/* Изображения блока Состав */
+.composition-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 18px 0;
+}
+
+/* Карточки сертификатов */
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 200px));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.certificate-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.certificate-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.certificate-card:hover img {
+    transform: translateY(-4px);
+}
+
+.certificate-card span {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Мобильная версия футера */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 24px;
+    }
+
+    .footer-logo,
+    .footer-text,
+    .footer-contacts {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-grid img {
+        height: 280px;
+    }
 }
