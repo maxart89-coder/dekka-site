@@ -1172,3 +1172,52 @@ footer{
         height: 280px;
     }
 }
+
+/* Промо-блок */
+.promo {
+    padding: 80px 0;
+    background: #292D29;
+    color: #fff;
+}
+
+.promo-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.promo-label {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #C5BBAA;
+}
+
+.promo-title {
+    margin-bottom: 20px;
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.1;
+}
+
+.promo-description {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: #D8D8D8;
+    line-height: 1.6;
+}
+
+.promo-button {
+    display: inline-block;
+    padding: 16px 30px;
+    background: #E7E4DC;
+    color: #292D29;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: opacity 0.3s ease;
+}
+
+.promo-button:hover {
+    opacity: 0.8;
+}

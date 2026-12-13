@@ -25,6 +25,32 @@ async function loadSanityContent() {
 
 const content = data.result
 
+// Промо-блок
+const promo = document.querySelector('.promo')
+
+if (promo) {
+  if (content.promoEnabled) {
+    promo.style.display = ''
+
+    const label = promo.querySelector('.promo-label')
+    const title = promo.querySelector('.promo-title')
+    const description = promo.querySelector('.promo-description')
+    const button = promo.querySelector('.promo-button')
+
+    if (label) label.textContent = content.promoLabel || ''
+    if (title) title.textContent = content.promoTitle || ''
+    if (description) description.textContent = content.promoDescription || ''
+
+    if (button && content.promoButtonText && content.promoButtonLink) {
+      button.textContent = content.promoButtonText
+      button.href = content.promoButtonLink
+      button.style.display = ''
+    }
+  } else {
+    promo.style.display = 'none'
+  }
+}
+
 // Управление видимостью разделов
 if (content.sectionVisibility) {
   const sections = {
